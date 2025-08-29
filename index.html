@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensation Simulation UI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+
+        .top-bar {
+            background-color: #4fc3f7;
+            padding: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .top-bar button, .top-bar input {
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 8px 16px;
+            margin: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .top-bar button:hover {
+            background-color: #e0e0e0;
+        }
+
+        .top-bar input {
+            cursor: text;
+        }
+
+        .main-container {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        .sensation-panel {
+            background-color: #f0f0f0;
+            padding: 20px;
+            border-radius: 8px;
+            width: 40%;
+        }
+
+        .sensation-panel h3 {
+            margin-bottom: 10px;
+        }
+
+        .checkboxes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .checkboxes label {
+            display: flex;
+            align-items: center;
+        }
+
+        .slider-label {
+            display: block;
+            margin-top: 20px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            background: #ddd;
+            border-radius: 5px;
+            outline: none;
+            appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #4fc3f7;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .hands-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 50%;
+        }
+
+        .hands-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        .hand-svg {
+            width: 150px;
+            height: 250px;
+        }
+
+        .right-hand {
+            transform: scaleX(-1);
+        }
+
+        .identify-button {
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .identify-button:hover {
+            background-color: #e0e0e0;
+        }
+
+        .value-display {
+            margin-left: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <button id="connect">Connect</button>
+        <button id="disconnect">Disconnect</button>
+        <span style="color: white; font-weight: bold; margin: 0 10px;">Stimulation Configuration</span>
+        <input type="text" placeholder="Pulse Duration">
+        <input type="text" placeholder="Amplitude">
+        <input type="text" placeholder="Waveform">
+        <button id="start">Start</button>
+        <button id="stop">Stop</button>
+        <input type="number" placeholder="Frequency">
+        <input type="number" placeholder="Pulse width">
+        <input type="number" placeholder="Number of Repetition">
+    </div>
+
+    <div class="main-container">
+        <div class="sensation-panel">
+            <h3>Sensation Type</h3>
+            <div class="checkboxes">
+                <label><input type="checkbox"> Touch</label>
+                <label><input type="checkbox"> Pinch</label>
+                <label><input type="checkbox"> Vibration</label>
+                <label><input type="checkbox"> Nothing</label>
+                <label><input type="checkbox"> Tingling</label>
+                <label><input type="checkbox"> Tug</label>
+            </div>
+
+            <h3>Intensity Level</h3>
+            <label class="slider-label">Pain Level
+                <input type="range" id="pain-slider" min="0" max="100" value="0">
+                <span class="value-display" id="pain-value">0</span>
+            </label>
+            <label class="slider-label">Intensity Level
+                <input type="range" id="intensity-slider" min="0" max="100" value="0">
+                <span class="value-display" id="intensity-value">0</span>
+            </label>
+        </div>
+
+        <div class="hands-panel">
+            <button class="identify-button" id="identify">Identify the Area</button>
+            <div class="hands-container">
+                <!-- Left Hand SVG -->
+                <svg class="hand-svg" viewBox="0 0 200 300">
+                    <!-- Palm -->
+                    <rect x="60" y="100" width="80" height="100" rx="20" fill="#ffdab9" stroke="#d2b48c" stroke-width="2"/>
+                    <!-- Thumb -->
+                    <path d="M40 120 Q30 150 40 180 Q50 190 60 180 V120 Z" fill="#ffdab9" stroke="#d2b48c" stroke-width="2"/>
+                    <!-- Index Finger -->
+                    <rect x="60" y="40" width="20" height="60" rx="10" fill="#ffdab9" stroke="#d2b48c" stroke-width="2"/>
+                    <!-- Middle Finger -->
+                    <rect x="80" y="30" width="20" height="70" rx="10" fill="#ffdab9" stroke="#d2b48c" stroke-width="2"/>
+                    <!-- Ring Finger -->
+                    <rect x="100" y="40" width="20" height="60" rx="10" fill="#ffdab9" stroke="#d2b48c" stroke-width="2"/>
+                    <!-- Pinky Finger -->
+                    <rect x="120" y="50" width="20" height="50" rx="10" fill="#ffdab9" stroke="#d2b48c" stroke-width="2"/>
+                    <!-- Blue Sleeve (Cylinder on wrist) -->
+                    <rect x="70" y="200" width="60" height="80" fill="#4fc3f7" rx="10"/>
+                </svg>
+                <!-- Right Hand SVG (mirrored) -->
+                <svg class="hand-svg right-hand" viewBox="0 0 200 300">
+                    <!-- Same as left, mirrored via CSS -->
+                    <rect x="60" y="100" width="80" height="100" rx="20" fill="#ffdab9" stroke="#d2b48c" stroke-width="2"/>
+                    <path d="M40 120 Q30 150 40 180 Q50 190 60 180 V120 Z" fill="#ffdab9" stroke="#d2b48c" stroke-width="2"/>
+                    <rect x="60" y="40" width="20" height="60" rx="10" fill="#ffdab9" stroke="#d2b48c" stroke-width="2"/>
+                    <rect x="80" y="30" width="20" height="70" rx="10" fill="#ffdab9" stroke="#d2b48c" stroke-width="2"/>
+                    <rect x="100" y="40" width="20" height="60" rx="10" fill="#ffdab9" stroke="#d2b48c" stroke-width="2"/>
+                    <rect x="120" y="50" width="20" height="50" rx="10" fill="#ffdab9" stroke="#d2b48c" stroke-width="2"/>
+                    <rect x="70" y="200" width="60" height="80" fill="#4fc3f7" rx="10"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Button interactions (placeholders for real functionality)
+        document.getElementById('connect').addEventListener('click', () => alert('Connected to device!'));
+        document.getElementById('disconnect').addEventListener('click', () => alert('Disconnected from device!'));
+        document.getElementById('start').addEventListener('click', () => {
+            console.log('Simulation started with current settings.');
+            alert('Simulation started!');
+        });
+        document.getElementById('stop').addEventListener('click', () => {
+            console.log('Simulation stopped.');
+            alert('Simulation stopped!');
+        });
+        document.getElementById('identify').addEventListener('click', () => alert('Identifying area on hands... (Placeholder for area selection)'));
+
+        // Slider value displays
+        const painSlider = document.getElementById('pain-slider');
+        const painValue = document.getElementById('pain-value');
+        painSlider.addEventListener('input', () => painValue.textContent = painSlider.value);
+
+        const intensitySlider = document.getElementById('intensity-slider');
+        const intensityValue = document.getElementById('intensity-value');
+        intensitySlider.addEventListener('input', () => intensityValue.textContent = intensitySlider.value);
+    </script>
+</body>
+</html>
